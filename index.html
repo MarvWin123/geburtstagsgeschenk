@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -778,22 +777,17 @@ function checkAnswer(index, button) {
 
 function openGift() {
 
-    document.getElementById("stage").classList.add("open");
-
-    document.getElementById("openButton").classList.add("hidden");
-
-    document.getElementById("revealIntro").classList.add("hidden");
-
-    document.getElementById("revealHeading").textContent =
-        "Überraschung!";
-
-    document.getElementById("giftDetails").classList.remove("hidden");
-
-    if (spotifyController) {
+    if (spotifyController && spotifyReady) {
         spotifyController.play();
     }
 
+    document.getElementById("stage").classList.add("open");
+    document.getElementById("openButton").classList.add("hidden");
+    document.getElementById("revealIntro").classList.add("hidden");
+    document.getElementById("revealHeading").textContent = "Überraschung!";
+
     setTimeout(() => {
+        document.getElementById("giftDetails").classList.remove("hidden");
         launchConfetti();
     }, 2500);
 }
@@ -873,6 +867,7 @@ function launchConfetti() {
 
 <script>
 let spotifyController = null;
+let spotifyReady = false;
 
 window.onSpotifyIframeApiReady = (IFrameAPI) => {
 
@@ -886,6 +881,9 @@ window.onSpotifyIframeApiReady = (IFrameAPI) => {
 
     IFrameAPI.createController(element, options, (controller) => {
         spotifyController = controller;
+        controller.addListener("ready", () => {
+            spotifyReady = true;
+        });
     });
 };
 </script>
