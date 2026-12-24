@@ -775,11 +775,8 @@ function checkAnswer(index, button) {
 
 
 
-function openGift() {
 
-    if (spotifyController) {
-        spotifyController.play();
-    }
+function openGift() {
 
     document.getElementById("stage").classList.add("open");
 
@@ -790,14 +787,17 @@ function openGift() {
     document.getElementById("revealHeading").textContent =
         "Überraschung!";
 
+    document.getElementById("giftDetails").classList.remove("hidden");
+
+    if (spotifyController) {
+        spotifyController.play();
+    }
+
     setTimeout(() => {
-
-        document.getElementById("giftDetails").classList.remove("hidden");
-
         launchConfetti();
-
     }, 2500);
 }
+
 
 
 
