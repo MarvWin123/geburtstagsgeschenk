@@ -555,17 +555,26 @@ button {
         <div class="hidden" id="giftDetails">
 
             
-            <div style="margin: 20px 0;">
+            
+            <div style="margin: 25px 0 10px;">
+
+                <p style="color: #e5c478; font-size: 15px;">
+                    Ein kleiner musikalischer Vorgeschmack
+                </p>
+
                 <iframe
-                    id="youtubePlayer"
-                    style="width: 100%; aspect-ratio: 16/9;
-                        border: none; border-radius: 12px;"
-                    title="Was du damit tust"
-                    allow="autoplay; encrypted-media; fullscreen"
-                    referrerpolicy="strict-origin-when-cross-origin"
+                    id="spotifyPlayer"
+                    style="border-radius: 12px;"
+                    src="https://open.spotify.com/embed/track/4Eiw1NN4X2Gw5UG2YCIXzZ?theme=0"
+                    width="100%"
+                    height="152"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                     allowfullscreen>
                 </iframe>
+
             </div>
+
 
 
 
@@ -771,12 +780,8 @@ function checkAnswer(index, button) {
 /* GESCHENK ENTHÜLLEN */
 
 
+
 function openGift() {
-
-    const video = document.getElementById("youtubePlayer");
-
-    video.src =
-        "https://www.youtube-nocookie.com/embed/htRnZjD4WkY?autoplay=1&playsinline=1";
 
     document.getElementById("stage").classList.add("open");
 
@@ -795,6 +800,7 @@ function openGift() {
 
     }, 2500);
 }
+
 
 
 /* FUNKELNDE STERNE */
