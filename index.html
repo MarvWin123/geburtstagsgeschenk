@@ -1,0 +1,890 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#300b19">
+<title>Alles Liebe, Christine!</title>
+
+<style>
+
+:root {
+    --gold: #e5c478;
+    --cream: #fff5df;
+    --red: #300b19;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--red);
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    padding: 24px 16px;
+    background: radial-gradient(ellipse at top, #702239, #300b19 65%, #190710);
+    color: var(--cream);
+    font-family: Georgia, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 550px;
+    padding: 30px 22px;
+    border: 1px solid #e5c47880;
+    border-radius: 22px;
+    background: #300b19bb;
+    box-shadow: 0 15px 60px #00000055;
+    text-align: center;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1, h2 {
+    color: var(--gold);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(28px, 7vw, 40px);
+}
+
+h2 {
+    font-size: 28px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 12px;
+}
+
+.age {
+    font-size: 125px;
+    line-height: 1.2;
+    color: var(--gold);
+    text-shadow: 0 0 35px #e5c47850;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 15px #e5c47830;
+    }
+    to {
+        text-shadow: 0 0 40px #e5c47880;
+    }
+}
+
+.signature {
+    color: var(--gold);
+    font-size: 15px;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.main-button {
+    background: linear-gradient(135deg, #f8e3ad, #c99d4e);
+    color: #300b19;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 26px;
+    margin-top: 15px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px #00000030;
+    transition: transform 0.2s;
+}
+
+.main-button:active {
+    transform: scale(0.96);
+}
+
+.progress-text {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.progress-bar {
+    height: 5px;
+    background: #ffffff20;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0 30px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.4s;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.answer {
+    background: #ffffff08;
+    border: 1px solid #e5c47870;
+    border-radius: 12px;
+    color: var(--cream);
+    padding: 15px;
+    transition: background 0.2s;
+}
+
+.answer:hover {
+    background: #ffffff18;
+}
+
+.answer.correct {
+    background: #285d3b;
+    border-color: #83c89b;
+}
+
+.answer.wrong {
+    background: #852d38;
+    border-color: #d88a92;
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+.feedback {
+    min-height: 28px;
+    margin-top: 18px;
+    color: var(--gold);
+    font-size: 17px;
+}
+
+/* Funkelnde Sterne */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: var(--gold);
+    animation: twinkle infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.1;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+/* Theaterbühne */
+
+.stage {
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+    border: 2px solid #b78e4d;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at top, #78552c, #200c15 75%);
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.2%;
+    z-index: 5;
+    background: repeating-linear-gradient(
+        90deg,
+        #410818 0px,
+        #8b233d 15px,
+        #a1324b 25px,
+        #570c22 40px
+    );
+    border-bottom: 5px solid var(--gold);
+    transition: transform 2.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.curtain.left {
+    left: 0;
+    border-right: 1px solid #d5ad60;
+}
+
+.curtain.right {
+    right: 0;
+    border-left: 1px solid #d5ad60;
+}
+
+.stage.open .curtain.left {
+    transform: translateX(-100%);
+}
+
+.stage.open .curtain.right {
+    transform: translateX(100%);
+}
+
+.curtain-title {
+    position: absolute;
+    z-index: 6;
+    color: var(--gold);
+    text-shadow: 0 3px 12px black;
+    font-size: 26px;
+    transition: opacity 0.6s;
+    padding: 20px;
+}
+
+.stage.open .curtain-title {
+    opacity: 0;
+}
+
+.gift {
+    width: 90%;
+    padding: 24px 12px;
+    visibility: hidden;
+}
+
+.stage.open .gift {
+    visibility: visible;
+}
+
+.gift-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.musical-title {
+    font-size: clamp(32px, 9vw, 48px);
+    color: var(--gold);
+    line-height: 1.1;
+    margin: 15px 0;
+    text-shadow: 0 2px 20px #e5c47840;
+}
+
+.gift-subtitle {
+    font-style: italic;
+    color: var(--cream);
+}
+
+/* Geschenk-Gutschein */
+
+.ticket {
+    background: linear-gradient(135deg, #fff0c8, #d9b56c);
+    color: #421526;
+    border: 1px solid #e5c478;
+    border-radius: 12px;
+    padding: 22px 15px;
+    margin: 25px 0;
+    box-shadow: 0 8px 25px #00000040;
+}
+
+.ticket h2 {
+    color: #421526;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.ticket p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.ticket hr {
+    border: none;
+    border-top: 1px dashed #8b673c;
+    margin: 18px 0;
+}
+
+.ticket-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.music-button {
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid #e5c47870;
+    border-radius: 25px;
+    padding: 10px 18px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Konfetti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 100;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translate(var(--drift), 110vh) rotate(720deg);
+        opacity: 0.2;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .container {
+        padding: 25px 16px;
+    }
+
+    .age {
+        font-size: 105px;
+    }
+
+    .stage {
+        min-height: 300px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star, .age, .page.active {
+        animation: none;
+    }
+
+    .curtain {
+        transition-duration: 0.2s;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<main class="container">
+
+    <!-- STARTSEITE -->
+
+    <section class="page active" id="welcome">
+
+        <div class="ornament">✦ ✧ ✦</div>
+
+        <div class="age">69</div>
+
+        <h1>Alles Liebe zum Geburtstag!</h1>
+
+        <p><strong>Liebe Christine,</strong></p>
+
+        <p>
+            zu deinem 69. Geburtstag haben wir uns
+            etwas ganz Besonderes für dich überlegt.
+        </p>
+
+        <p>
+            Doch bevor du erfährst, was es ist,
+            wartet ein kleines Quiz auf dich!
+        </p>
+
+        <button class="main-button" onclick="startQuiz()">
+            Überraschung starten ✨
+        </button>
+
+        <div class="signature">
+            Elisabeth, Günter Leon & Marvin
+        </div>
+
+    </section>
+
+    <!-- QUIZ -->
+
+    <section class="page" id="quiz">
+
+        <div class="ornament">✦ ✧ ✦</div>
+
+        <p class="progress-text" id="progressText"></p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 id="question"></h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+    </section>
+
+    <!-- QUIZ ABGESCHLOSSEN -->
+
+    <section class="page" id="finished">
+
+        <div class="ornament">✦ ✧ ✦</div>
+
+        <div style="font-size: 70px; margin: 20px;">🎁</div>
+
+        <h1>Geschafft!</h1>
+
+        <p>
+            Du hast alle Fragen richtig beantwortet.
+        </p>
+
+        <p>
+            Jetzt ist es endlich so weit.
+            Dein Geburtstagsgeschenk wartet auf dich!
+        </p>
+
+        <button class="main-button" onclick="showPage('surprise')">
+            Zum Geschenk
+        </button>
+
+    </section>
+
+    <!-- GESCHENK -->
+
+    <section class="page" id="surprise">
+
+        <div class="ornament">✦ ✧ ✦</div>
+
+        <h1 id="revealHeading">Die Bühne wartet auf dich!</h1>
+
+        <p id="revealIntro">
+            Bist du bereit für deine Überraschung?
+        </p>
+
+        <div class="stage" id="stage">
+
+            <div class="gift">
+
+                <div class="gift-label">
+                    DEIN GEBURTSTAGSGESCHENK
+                </div>
+
+                <div class="musical-title">
+                    MARIA<br>THERESIA
+                </div>
+
+                <div class="ornament">✧</div>
+
+                <p class="gift-subtitle">
+                    Ein unvergesslicher Musicalbesuch
+                </p>
+
+            </div>
+
+            <div class="curtain left"></div>
+            <div class="curtain right"></div>
+
+            <div class="curtain-title">
+                ✦<br>
+                Dein Geschenk<br>
+                wartet auf dich
+            </div>
+
+        </div>
+
+        <button class="main-button" id="openButton" onclick="openGift()">
+            Vorhang öffnen ✨
+        </button>
+
+        <div class="hidden" id="giftDetails">
+
+            <div class="ticket">
+
+                <div class="ticket-label">
+                    GEBURTSTAGSGESCHENK
+                </div>
+
+                <h2>Maria Theresia</h2>
+
+                <p>Das Musical</p>
+
+                <hr>
+
+                <p><strong>11. April 2027</strong></p>
+
+                <p>14:00 Uhr</p>
+
+                <p>Ronacher Theater · Wien</p>
+
+                <hr>
+
+                <p>
+                    Ein besonderer Musicalbesuch.
+                </p>
+
+            </div>
+
+            <p>
+                Liebe Christine,
+            </p>
+
+            <p>
+                wir schenken dir nicht einfach nur einen
+                Musicalbesuch, sondern einen besonderen
+                gemeinsamen Tag voller Musik, Emotionen
+                und wunderschöner Erinnerungen.
+            </p>
+
+            <h2>Alles Liebe zum 69. Geburtstag!</h2>
+
+            <div class="signature">
+                Elisabeth, Günter Leon & Marvin
+            </div>
+
+            <button class="music-button" id="musicButton" onclick="toggleMusic()">
+                ♫ Musik pausieren
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<audio id="birthdayMusic" preload="auto" src="lied.mp3"></audio>
+
+<script>
+
+/* QUIZFRAGEN */
+
+const questions = [
+    {
+        question: "Was kann man verschenken, ohne es in Geschenkpapier einzupacken?",
+        answers: ["Einen Fernseher", "Eine Waschmaschine", "Gemeinsame Zeit", "Einen Kühlschrank"],
+        correct: 2
+    },
+    {
+        question: "Welches Musical handelt von einer geheimnisvollen maskierten Gestalt in einem Opernhaus?",
+        answers: ["Cats", "Das Phantom der Oper", "Maria Theresia", "Tarzan"],
+        correct: 1
+    },
+    {
+        question: "Was wird mit den Jahren immer wertvoller, ohne dass man es kaufen kann?",
+        answers: ["Schmuck", "Kleidung", "Gemeinsame Erinnerungen", "Möbel"],
+        correct: 2
+    },
+    {
+        question: "Wie viele Kerzen müssten heute eigentlich auf deiner Geburtstagstorte stehen?",
+        answers: [
+            "59",
+            "65",
+            "69",
+            "75"
+        ],
+        correct: 2
+    },
+    {
+        question: "Welches dieser Musicals spielt in Österreich?",
+        answers: ["Der König der Löwen", "Elisabeth", "Cats", "Mamma Mia!"],
+        correct: 1
+    },
+    {
+        question: "Was ist an einem Geburtstag besonders wertvoll?",
+        answers: [
+            "Möglichst viele Kerzen",
+            "Gemeinsame Zeit mit lieben Menschen",
+            "Ein möglichst großer Kuchen",
+            "Möglichst viele Geschenke"
+        ],
+        correct: 1
+    },
+    {
+        question: "Wo erlebt man Musik, Gesang, Tanz und eine Geschichte auf einer Bühne?",
+        answers: [
+            "Im Supermarkt",
+            "Im Schwimmbad",
+            "Im Museum",
+            "Bei einem Musical"
+        ],
+        correct: 3
+    }
+];
+
+let currentQuestion = 0;
+let locked = false;
+
+/* SEITENWECHSEL */
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* QUIZ STARTEN */
+
+function startQuiz() {
+    currentQuestion = 0;
+    showPage("quiz");
+    loadQuestion();
+}
+
+function loadQuestion() {
+    locked = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("progressText").textContent =
+        `FRAGE ${currentQuestion + 1} VON ${questions.length}`;
+
+    document.getElementById("progressFill").style.width =
+        `${(currentQuestion + 1) / questions.length * 100}%`;
+
+    document.getElementById("question").textContent = q.question;
+    document.getElementById("feedback").textContent = "";
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        answers.appendChild(button);
+    });
+}
+
+/* ANTWORT ÜBERPRÜFEN */
+
+function checkAnswer(index, button) {
+    if (locked || button.disabled) return;
+
+    const q = questions[currentQuestion];
+    const feedback = document.getElementById("feedback");
+
+    if (index === q.correct) {
+
+        locked = true;
+        button.classList.add("correct");
+
+        document.querySelectorAll(".answer").forEach(btn => {
+            btn.disabled = true;
+        });
+
+        feedback.textContent = "Richtig! Sehr gut! ✨";
+
+        setTimeout(() => {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showPage("finished");
+            }
+        }, 1500);
+
+    } else {
+
+        button.classList.add("wrong");
+        button.disabled = true;
+
+        feedback.textContent = "Fast! Versuch es noch einmal.";
+    }
+}
+
+/* GESCHENK ENTHÜLLEN */
+
+function openGift() {
+
+    const music = document.getElementById("birthdayMusic");
+
+    music.volume = 0.8;
+
+    music.play().catch(() => {
+        document.getElementById("musicButton").textContent =
+            "♫ Musik starten";
+    });
+
+    document.getElementById("stage").classList.add("open");
+
+    document.getElementById("openButton").classList.add("hidden");
+
+    document.getElementById("revealIntro").classList.add("hidden");
+
+    document.getElementById("revealHeading").textContent =
+        "Überraschung!";
+
+    setTimeout(() => {
+
+        document.getElementById("giftDetails").classList.remove("hidden");
+
+        launchConfetti();
+
+    }, 2500);
+}
+
+/* MUSIK STEUERN */
+
+function toggleMusic() {
+
+    const music = document.getElementById("birthdayMusic");
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+
+        music.play().then(() => {
+            button.textContent = "♫ Musik pausieren";
+        }).catch(() => {
+            button.textContent = "Musik nicht verfügbar – erneut versuchen";
+        });
+
+    } else {
+
+        music.pause();
+        button.textContent = "♫ Musik fortsetzen";
+
+    }
+}
+
+document.getElementById("birthdayMusic").addEventListener("ended", () => {
+    document.getElementById("musicButton").textContent =
+        "♫ Musik erneut abspielen";
+});
+
+/* FUNKELNDE STERNE */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 45; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = i % 3 === 0 ? "✦" : "✧";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = 8 + Math.random() * 15 + "px";
+    star.style.animationDuration = 2 + Math.random() * 4 + "s";
+    star.style.animationDelay = Math.random() * 5 + "s";
+
+    stars.appendChild(star);
+}
+
+/* GOLDENES KONFETTI */
+
+function launchConfetti() {
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    const colors = [
+        "#e5c478",
+        "#ffffff",
+        "#c99d4e",
+        "#f8e3ad",
+        "#a83250"
+    ];
+
+    for (let i = 0; i < 130; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.width = 5 + Math.random() * 7 + "px";
+        piece.style.height = 8 + Math.random() * 9 + "px";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            3 + Math.random() * 3 + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        piece.style.setProperty(
+            "--drift",
+            Math.random() * 200 - 100 + "px"
+        );
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 8000);
+    }
+}
+
+</script>
+
+</body>
+</html>
