@@ -554,17 +554,19 @@ button {
 
         <div class="hidden" id="giftDetails">
 
+            
             <div style="margin: 20px 0;">
                 <iframe
+                    id="youtubePlayer"
                     style="width: 100%; aspect-ratio: 16/9;
                         border: none; border-radius: 12px;"
-                    src="https://www.youtube-nocookie.com/embed/htRnZjD4WkY"
                     title="Was du damit tust"
                     allow="autoplay; encrypted-media; fullscreen"
                     referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen>
                 </iframe>
             </div>
+
 
 
             <div class="ticket">
@@ -610,17 +612,11 @@ button {
                 Elisabeth, Günter Leon & Marvin
             </div>
 
-            <button class="music-button" id="musicButton" onclick="toggleMusic()">
-                ♫ Musik pausieren
-            </button>
-
         </div>
 
     </section>
 
 </main>
-
-<audio id="birthdayMusic" preload="auto" src="lied.mp3"></audio>
 
 <script>
 
@@ -774,16 +770,13 @@ function checkAnswer(index, button) {
 
 /* GESCHENK ENTHÜLLEN */
 
+
 function openGift() {
 
-    const music = document.getElementById("birthdayMusic");
+    const video = document.getElementById("youtubePlayer");
 
-    music.volume = 0.8;
-
-    music.play().catch(() => {
-        document.getElementById("musicButton").textContent =
-            "♫ Musik starten";
-    });
+    video.src =
+        "https://www.youtube-nocookie.com/embed/htRnZjD4WkY?autoplay=1&playsinline=1";
 
     document.getElementById("stage").classList.add("open");
 
@@ -803,33 +796,6 @@ function openGift() {
     }, 2500);
 }
 
-/* MUSIK STEUERN */
-
-function toggleMusic() {
-
-    const music = document.getElementById("birthdayMusic");
-    const button = document.getElementById("musicButton");
-
-    if (music.paused) {
-
-        music.play().then(() => {
-            button.textContent = "♫ Musik pausieren";
-        }).catch(() => {
-            button.textContent = "Musik nicht verfügbar – erneut versuchen";
-        });
-
-    } else {
-
-        music.pause();
-        button.textContent = "♫ Musik fortsetzen";
-
-    }
-}
-
-document.getElementById("birthdayMusic").addEventListener("ended", () => {
-    document.getElementById("musicButton").textContent =
-        "♫ Musik erneut abspielen";
-});
 
 /* FUNKELNDE STERNE */
 
