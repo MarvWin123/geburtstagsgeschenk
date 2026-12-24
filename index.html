@@ -556,24 +556,17 @@ button {
 
             
             
-            <div style="margin: 25px 0 10px;">
+            
+        <div style="margin: 25px 0 10px;">
 
-                <p style="color: #e5c478; font-size: 15px;">
-                    Ein kleiner musikalischer Vorgeschmack
-                </p>
+            <p style="color: #e5c478; font-size: 15px;">
+                Ein kleiner musikalischer Vorgeschmack
+            </p>
 
-                <iframe
-                    id="spotifyPlayer"
-                    style="border-radius: 12px;"
-                    src="https://open.spotify.com/embed/track/4Eiw1NN4X2Gw5UG2YCIXzZ?theme=0"
-                    width="100%"
-                    height="152"
-                    frameborder="0"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    allowfullscreen>
-                </iframe>
+            <div id="spotifyPlayer"></div>
 
-            </div>
+        </div>
+
 
 
 
@@ -781,7 +774,12 @@ function checkAnswer(index, button) {
 
 
 
+
 function openGift() {
+
+    if (spotifyController) {
+        spotifyController.play();
+    }
 
     document.getElementById("stage").classList.add("open");
 
@@ -800,6 +798,7 @@ function openGift() {
 
     }, 2500);
 }
+
 
 
 
@@ -870,6 +869,29 @@ function launchConfetti() {
 }
 
 </script>
+
+
+<script>
+let spotifyController = null;
+
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+
+    const element = document.getElementById("spotifyPlayer");
+
+    const options = {
+        width: "100%",
+        height: 152,
+        uri: "spotify:track:4Eiw1NN4X2Gw5UG2YCIXzZ"
+    };
+
+    IFrameAPI.createController(element, options, (controller) => {
+        spotifyController = controller;
+    });
+};
+</script>
+
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+
 
 </body>
 </html>
