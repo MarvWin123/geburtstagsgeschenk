@@ -516,6 +516,18 @@ body:has(#surprise.revealed) { padding: 8px; align-items: flex-start; }
     filter: drop-shadow(0 5px 15px #e5c47830);
 }
 .celebration-emblem svg { max-width: 100%; height: auto; }
+
+/* Das Ticket liegt direkt hinter dem Vorhang. */
+#surprise .stage { min-height: 0; }
+#surprise .stage .gift,
+#surprise.revealed .stage .gift { width: 100%; padding: 46px 8px 8px; }
+#surprise .stage .ticket,
+#surprise.revealed .stage .ticket { margin: 0; padding: 12px 10px; }
+#surprise .stage .ticket h2 { font-size: 24px; margin: 4px 0; }
+#surprise .stage .ticket p { font-size: 15px; line-height: 1.35; margin: 3px 0; }
+#surprise .stage .ticket hr { margin: 8px 0; }
+#surprise .stage::before { height: 34px; line-height: 20px; box-sizing: border-box; }
+
 </style>
 </head>
 
@@ -641,21 +653,17 @@ body:has(#surprise.revealed) { padding: 8px; align-items: flex-start; }
         <div class="stage" id="stage">
 
             <div class="gift">
-
-                <div class="gift-label">
-                    DEIN GEBURTSTAGSGESCHENK
+                <div class="ticket">
+                    <div class="ticket-label">GEBURTSTAGSGESCHENK</div>
+                    <h2>Maria Theresia</h2>
+                    <p>Das Musical</p>
+                    <hr>
+                    <p><strong>11. April 2027</strong></p>
+                    <p>14:00 Uhr</p>
+                    <p>Ronacher Theater · Wien</p>
+                    <hr>
+                    <p>Ein besonderer Musicalbesuch.</p>
                 </div>
-
-                <div class="musical-title">
-                    MARIA<br> THERESIA
-                </div>
-
-                <div class="ornament">✧</div>
-
-                <p class="gift-subtitle">
-                    Ein unvergesslicher Musicalbesuch
-                </p>
-
             </div>
 
             <div class="curtain left"></div>
@@ -686,17 +694,7 @@ body:has(#surprise.revealed) { padding: 8px; align-items: flex-start; }
 
 
 
-            <div class="ticket">
-                <div class="ticket-label">GEBURTSTAGSGESCHENK</div>
-                <h2>Maria Theresia</h2>
-                <p>Das Musical</p>
-                <hr>
-                <p><strong>11. April 2027</strong></p>
-                <p>14:00 Uhr</p>
-                <p>Ronacher Theater · Wien</p>
-                <hr>
-                <p>Ein besonderer Musicalbesuch.</p>
-            </div>
+
 
             <p>Liebe Christine, wir wünschen dir viel Freude bei diesem besonderen Erlebnis, Gesundheit und Glück!</p>
 
