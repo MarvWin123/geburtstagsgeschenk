@@ -489,8 +489,10 @@ button {
 #surprise .curtain.right::after {right: 0; transform: rotate(12deg);}
 #surprise .stage.open { transition: min-height .5s ease; }
 #surprise.revealed .stage { min-height: 0; margin-top: 8px; }
-#surprise.revealed .gift { padding: 28px 8px 8px; }
-#surprise.revealed .musical-title { font-size: clamp(24px,6vw,34px); margin: 4px 0; }
+#surprise.revealed .gift { padding: 48px 8px 12px; width: 100%; }
+#surprise.revealed .gift-label { display: none; }
+#surprise.revealed .stage::before { height: 34px; line-height: 20px; box-sizing: border-box; }
+#surprise.revealed .musical-title { font-size: clamp(20px,5.5vw,32px); margin: 0; line-height: 1.15; }
 #surprise.revealed .musical-title br { display: none; }
 #surprise.revealed .gift .ornament, #surprise.revealed .gift-subtitle { display:none; }
 #surprise.revealed > .ornament { display:none; }
@@ -685,44 +687,18 @@ body:has(#surprise.revealed) { padding: 8px; align-items: flex-start; }
 
 
             <div class="ticket">
-
-                <div class="ticket-label">
-                    GEBURTSTAGSGESCHENK
-                </div>
-
+                <div class="ticket-label">GEBURTSTAGSGESCHENK</div>
                 <h2>Maria Theresia</h2>
-
                 <p>Das Musical</p>
-
                 <hr>
-
                 <p><strong>11. April 2027</strong></p>
-
                 <p>14:00 Uhr</p>
-
                 <p>Ronacher Theater · Wien</p>
-
                 <hr>
-
-                <p>
-                    Ein besonderer Musicalbesuch.
-                </p>
-
+                <p>Ein besonderer Musicalbesuch.</p>
             </div>
 
-            <p>
-                Liebe Christine,
-            </p>
-
-            <p>
-                Die schönsten Geschenke sind oft keine Dinge, sondern besondere Erlebnisse, die uns noch lange in Erinnerung bleiben.
-            </p>
-            <p>
-                Deshalb schenken wir dir einen wunderschönen Musicalbesuch gemeinsam mit deiner Tochter – einen Tag voller Musik, Emotionen und schöner gemeinsamer Momente.
-            </p>
-            <p>
-                Wir wünschen dir ganz viel Freude dabei, Gesundheit, Glück und noch viele wunderschöne Erlebnisse!
-            </p>
+            <p>Liebe Christine, wir wünschen dir viel Freude bei diesem besonderen Erlebnis, Gesundheit und Glück!</p>
 
             <h2>Alles Liebe zum 69. Geburtstag!</h2>
 
