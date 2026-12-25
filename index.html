@@ -430,6 +430,39 @@ button {
     pointer-events: none;
 }
 #surprise:not(.active) { z-index: -1; }
+
+/* Festliche Veredelung */
+.container {
+    border: 3px double #c99d4e;
+    box-shadow: 0 15px 60px #0008, inset 0 0 32px #e5c4780c;
+}
+.ornament { text-shadow: 0 0 15px #e5c47866; }
+.age {
+    font-weight: normal;
+    background: linear-gradient(180deg, #fff5d5, #e5c478 48%, #b38338);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.answer { background: linear-gradient(135deg, #ffffff0b, #e5c47808); }
+.stage {
+    border: 5px double #d5ad60;
+    box-shadow: 0 8px 30px #0008, inset 0 0 30px #0007;
+    background: radial-gradient(ellipse at 50% 0%, #b68b49, #51301f 40%, #200c15 80%);
+}
+.curtain {
+    background: repeating-linear-gradient(90deg, #310510 0%, #691329 9%, #a63850 18%, #78192f 26%, #310510 34%);
+    box-shadow: inset 0 0 30px #0006;
+    border-bottom: 7px double #e5c478;
+}
+.ticket {
+    border: 4px double #9c743b;
+    background: radial-gradient(ellipse at top, #fff5d9, #e4c384);
+    box-shadow: 0 8px 25px #0005, inset 0 0 20px #9c743b22;
+}
+.ticket-label { font-weight: bold; }
+.ticket h2 { letter-spacing: 1px; }
+
 </style>
 </head>
 
@@ -637,54 +670,74 @@ button {
 
 const questions = [
     {
-        question: "Was kann man verschenken, ohne es in Geschenkpapier einzupacken?",
-        answers: ["Einen Fernseher", "Eine Waschmaschine", "Gemeinsame Zeit", "Einen Kühlschrank"],
-        correct: 2
-    },
-    {
-        question: "Welches Musical handelt von einer geheimnisvollen maskierten Gestalt in einem Opernhaus?",
-        answers: ["Cats", "Das Phantom der Oper", "Maria Theresia", "Tarzan"],
-        correct: 1
-    },
-    {
-        question: "Was wird mit den Jahren immer wertvoller, ohne dass man es kaufen kann?",
-        answers: ["Schmuck", "Kleidung", "Gemeinsame Erinnerungen", "Möbel"],
-        correct: 2
-    },
-    {
-        question: "Wie viele Kerzen müssten heute eigentlich auf deiner Geburtstagstorte stehen?",
-        answers: [
+        "question": "Wie viele Kerzen müssten heute auf deiner Geburtstagstorte stehen?",
+        "answers": [
             "59",
             "65",
             "69",
             "75"
         ],
-        correct: 2
+        "correct": 2
     },
     {
-        question: "Welches dieser Musicals spielt in Österreich?",
-        answers: ["Der König der Löwen", "Elisabeth", "Cats", "Mamma Mia!"],
-        correct: 1
+        "question": "Welches dieser Musicals handelt von einer geheimnisvollen maskierten Gestalt?",
+        "answers": [
+            "Cats",
+            "Das Phantom der Oper",
+            "Tarzan",
+            "Mamma Mia!"
+        ],
+        "correct": 1
     },
     {
-        question: "Was ist an einem Geburtstag besonders wertvoll?",
-        answers: [
+        "question": "Welche österreichische Stadt ist für ihre prächtigen Theater und Musicals bekannt?",
+        "answers": [
+            "Graz",
+            "Linz",
+            "Klagenfurt",
+            "Wien"
+        ],
+        "correct": 3
+    },
+    {
+        "question": "Was darf bei einem gelungenen Theaterabend am Ende nicht fehlen?",
+        "answers": [
+            "Eine Schultasche",
+            "Ein Regenschirm",
+            "Applaus",
+            "Ein Wecker"
+        ],
+        "correct": 2
+    },
+    {
+        "question": "Wie nennt man den Bereich eines Theaters, in dem die Musiker sitzen?",
+        "answers": [
+            "Orchestergraben",
+            "Loge",
+            "Balkon",
+            "Garderobe"
+        ],
+        "correct": 0
+    },
+    {
+        "question": "Was ist an einem Geburtstag besonders wertvoll?",
+        "answers": [
             "Möglichst viele Kerzen",
             "Gemeinsame Zeit mit lieben Menschen",
             "Ein möglichst großer Kuchen",
             "Möglichst viele Geschenke"
         ],
-        correct: 1
+        "correct": 1
     },
     {
-        question: "Wo erlebt man Musik, Gesang, Tanz und eine Geschichte auf einer Bühne?",
-        answers: [
+        "question": "Wo erlebt man Musik, Gesang, Tanz und eine Geschichte auf einer Bühne?",
+        "answers": [
             "Im Supermarkt",
             "Im Schwimmbad",
             "Im Museum",
             "Bei einem Musical"
         ],
-        correct: 3
+        "correct": 3
     }
 ];
 
