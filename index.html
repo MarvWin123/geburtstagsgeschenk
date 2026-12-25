@@ -528,6 +528,48 @@ body:has(#surprise.revealed) { padding: 8px; align-items: flex-start; }
 #surprise .stage .ticket hr { margin: 8px 0; }
 #surprise .stage::before { height: 34px; line-height: 20px; box-sizing: border-box; }
 
+
+/* Responsive Feinabstimmung: Breite und nutzbare Bildschirmhöhe. */
+body { min-height: 100vh; min-height: 100dvh; }
+.container { min-width: 0; margin: auto; }
+#spotifyPlayer { width: 100%; max-width: 400px; margin-inline: auto; }
+#spotifyPlayer iframe { display: block; max-width: 100%; border: 0; }
+@media (max-width: 420px), (max-height: 740px) {
+ body { padding: 10px; }
+ .container { padding: 18px 12px; }
+ h1 { font-size: clamp(24px, 6.5vw, 32px); margin: 12px 0; }
+ h2 { font-size: clamp(21px, 5.7vw, 27px); }
+ p { font-size: 15px; line-height: 1.45; margin: 10px 0; }
+ .age { font-size: clamp(72px, 15vh, 105px); }
+ .ornament { font-size: 18px; letter-spacing: 8px; }
+ .main-button { min-height: 44px; padding: 11px 18px; font-size: 16px; margin-top: 10px; }
+ .signature { margin-top: 18px; }
+ .progress-bar { margin: 10px 0 16px; }
+ .answers { gap: 8px; margin-top: 16px; }
+ .answer { min-height: 44px; padding: 10px; font-size: 15px; }
+ .feedback { margin-top: 10px; font-size: 15px; }
+ .celebration-emblem { margin: 8px auto 4px; }
+ .celebration-emblem svg { max-height: 110px; }
+ #surprise .stage { margin-top: 12px; border-width: 5px; }
+ #surprise .stage .gift, #surprise.revealed .stage .gift { padding: 39px 5px 5px; }
+ #surprise .stage .ticket, #surprise.revealed .stage .ticket { padding: 8px 6px; }
+ #surprise .stage .ticket h2 { font-size: 21px; }
+ #surprise .stage .ticket p { font-size: 14px; line-height: 1.25; margin: 2px 0; }
+ #surprise .stage .ticket hr { margin: 5px 0; }
+ .ticket-label { font-size: 10px; letter-spacing: 2px; }
+ #surprise.revealed #giftDetails > p { font-size: 15px; line-height: 1.3; }
+ #surprise.revealed #giftDetails > h2 { font-size: 21px; }
+ #surprise.revealed .signature { font-size: 14px; }
+ #surprise.revealed .music-wrap { margin: 5px 0 !important; }
+}
+@media (max-height: 620px) {
+ .container { padding-block: 10px; }
+ .age { font-size: 72px; }
+ .celebration-emblem svg { max-height: 85px; }
+ .progress-bar { margin-bottom: 10px; }
+ .answers { margin-top: 10px; }
+}
+
 </style>
 </head>
 
